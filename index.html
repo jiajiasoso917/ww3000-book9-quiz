@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 1 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 1 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L1 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L1";
+const LESSON_NUM = 1;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. She bewailed the loss of her friend.", "o": ["applauded", "regretted", "embraced", "denied"], "a": 1}, {"q": "Find a SYNONYM for each bold word. The Chief Justice dressed with a touch of flamboyance.", "o": ["showiness", "tastefulness", "dignity", "brightness"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Two years of a foreign language seemed an insuperable requirement for admission to college.", "o": ["reasonable", "silly", "unattainable", "minor"], "a": 2}, {"q": "Find a SYNONYM for each bold word. The meteorologist predicted intermittent rain throughout the weekend.", "o": ["periodic", "constant", "unusual", "driving"], "a": 0}, {"q": "Find a SYNONYM for each bold word. “Early to bed, early to rise \"was a maxim Connie lived by.", "o": ["saying", "cliché", "principle", "advice"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Because Harrison got most of his meals from vending machines, his diet was destitute of nutritional value.", "o": ["lacking", "without", "needful", "full"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Hearing that the red team had finished the first leg of the race was an impetus to the blue team's efforts.", "o": ["obstacle", "credibility", "boost", "energy"], "a": 0}, {"q": "Find an ANTONYM for each bold word. The anthropologist's documentary series plumbs the mysteries of love.", "o": ["solves", "ignores", "understands", "examines"], "a": 1}, {"q": "Find an ANTONYM for each bold word. Rebecca wheedled the car from her mother.", "o": ["flattered", "coaxed", "gained", "demanded"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Abolitionist John Brown worked to emancipate American slaves.", "o": ["liberate", "free", "enslave", "release"], "a": 2}, {"q": "Members of what profession are most likely to have a vagabond lifestyle?", "o": ["police", "teachers", "circus performers", "grocers"], "a": 2}, {"q": "What part of a lake will you reach if you plumb it?", "o": ["deepest", "warmest", "shallowest", "coldest"], "a": 0}, {"q": "If someone's talking detracts from your enjoyment of a movie, the experience is", "o": ["not enjoyable.", "particularly enjoyable.", "less enjoyable.", "more enjoyable."], "a": 2}, {"q": "Destitution most often refers to people's", "o": ["poverty.", "sickness.", "crime.", "hunger."], "a": 0}, {"q": "Which group of people will most likely hope for emancipation?", "o": ["farmers", "foremen", "enslaved people", "laborers"], "a": 2}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

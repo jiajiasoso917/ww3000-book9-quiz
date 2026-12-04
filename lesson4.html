@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 4 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 4 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L4 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L4";
+const LESSON_NUM = 4;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. Barbara was a punctilious host.", "o": ["sloppy", "careless", "rude", "attentive"], "a": 3}, {"q": "Find a SYNONYM for each bold word. Natalie's stories were full of extraneous details.", "o": ["irrelevant", "important", "necessary", "vital"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Aunt Edna had an adage ready for any occasion.", "o": ["fable", "slang", "idiom", "proverb"], "a": 3}, {"q": "Find a SYNONYM for each bold word. It takes several weeks to recuperate from a fractured wrist.", "o": ["deteriorate", "weaken", "recover", "submit"], "a": 2}, {"q": "Find a SYNONYM for each bold word. Insomniacs have to contend with many sleepless nights.", "o": ["relax", "struggle", "assist", "retreat"], "a": 1}, {"q": "Find an ANTONYM for each bold word. A sedentary lifestyle can lead to heart problems.", "o": ["lazy", "motionless", "sluggish", "active"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Sam regaled us with stories of his trip to New Zealand.", "o": ["bored", "entertained", "delighted", "amused"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Relations were tense between the best friends in contention for the same job.", "o": ["competition", "rivalry", "cooperation", "tournament"], "a": 2}, {"q": "Find an ANTONYM for each bold word. Woody preferred to keep his room looking Spartan.", "o": ["luxurious", "simple", "frugal", "restrained"], "a": 0}, {"q": "Find an ANTONYM for each bold word. His wry sense of humor often went unnoticed.", "o": ["amusing", "showy", "quiet", "understated"], "a": 1}, {"q": "Which group of people is most likely to enjoy camaraderie?", "o": ["contestants", "distant relatives", "friends", "rivals"], "a": 2}, {"q": "Which of these things would probably not be among an artist's paraphernalia?", "o": ["matches", "paint", "canvas", "brushes"], "a": 0}, {"q": "Where are you least likely to find a hubbub?", "o": ["in a library", "at a party", "at a soccer match", "at a pep rally"], "a": 0}, {"q": "Which of the following is least odoriferous?", "o": ["a rock", "a flower", "fruit", "perfume"], "a": 0}, {"q": "Which of the following is most likely to meander?", "o": ["a tunnel", "a hallway", "a stream", "an elevator"], "a": 2}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

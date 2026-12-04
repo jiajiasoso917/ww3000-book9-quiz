@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 18 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 18 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L18 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L18";
+const LESSON_NUM = 18;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. The economic advisor was an adherent to the philosophy of laissez-faire, so he rarely recommended intervening.", "o": ["follower", "detractor", "skeptic", "expert"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Though her knees were knocking, Paula conducted the interview of her idol with complete aplomb.", "o": ["terror", "poise", "awkwardness", "professionalism"], "a": 1}, {"q": "Find a SYNONYM for each bold word. Tom delicately broached the subject of a summer abroad.", "o": ["sidestepped", "raised", "pondered", "considered"], "a": 1}, {"q": "Find a SYNONYM for each bold word. With practice and patience, Earl surmounted his phobia of public speaking.", "o": ["overcame", "accepted", "exercised", "embraced"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Lori was resplendent in her wedding gown.", "o": ["uncomfortable", "acceptable", "sweet", "dazzling"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Military authority is built on adherence to the chain of command.", "o": ["departing", "orders", "sticking", "following"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Julia is a devotee of yoga.", "o": ["enthusiast", "practitioner", "opponent", "proponent"], "a": 2}, {"q": "Find an ANTONYM for each bold word. No matter how many times she did it, Diane was always diffident walking into a new classroom.", "o": ["shy", "confident", "unsure", "uneasy"], "a": 1}, {"q": "Find an ANTONYM for each bold word. Spot's plaintive stare at the empty food bowl prevented Drew from enforcing the dog's diet.", "o": ["sad", "mournful", "happy", "pitiful"], "a": 2}, {"q": "Find an ANTONYM for each bold word. Our special graduation regalia consists of a cap and gown.", "o": ["garb", "rags", "costume", "outfit"], "a": 1}, {"q": "To brandish something is an attempt to do all of the following except", "o": ["threaten.", "intimidate.", "soothe.", "menace."], "a": 2}, {"q": "There was an extravaganza when the local team won the national championship. The event was all of the following except", "o": ["elaborate.", "spectacular.", "showy.", "tame."], "a": 3}, {"q": "If the paper straw you are using loses its integrity before you finish your drink, what happens to the straw?", "o": ["It changes color.", "It falls apart.", "It becomes stronger.", "It gets lost."], "a": 1}, {"q": "To subordinate your own wants for a greater cause means to make the cause more important than your wants.", "o": ["make your wants more important than", "the cause.", "work equally toward both goals.", "choose one or the other."], "a": 0}, {"q": "If something is tenable, it is", "o": ["reasonable.", "outrageous.", "impossible.", "unattractive."], "a": 0}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

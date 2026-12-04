@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Final Test 4 (Lessons 1&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Final Test 4 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F4 &nbsp;·&nbsp; Questions: 10 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+<h2>Form over Fashion</h2>
+    <p>A uniform is an outfit that identifies its wearer as a member of a certain group. Police officers, package carriers, and flight attendants all wear the <b>garb</b> of their professions as a signal to the public about who they are and what can be expected of them. But not only do uniforms tell group outsiders something about group insiders, they also serve important functions within the groups. On the field of play and on the field of battle, it is crucial to be able to distinguish friend from foe. Off the field, a uniform is a boost to morale for the group that wears it. These are the primary functions for sports and military uniforms alike.</p>
+    <p>Modern military uniforms evolved as wealthy, powerful nations began to build standing armies. The <b>impetus</b> behind the decision to dress <b>militants</b> alike was as much to display that wealth and power as it was to protect and uplift the wearer. By the late 18th century, some of the world&rsquo;s armies wore sleeves tight enough to <b>impair</b> their musket aim and sword exercises, just for the sake of looking impressive.</p>
+    <p>The young American Revolutionary Army was much more practical. It asked that its soldiers wear a certain style of clothing, which included common things they probably already owned. They wore hunting shirts and their coats were usually brown, which was the most common color of clothing produced in the American Colonies at the time. But not having the right clothes was not a big problem, and if they needed to, they would wear whatever was available to them.</p>
+    <p>Revolutionary soldiers wore the design or color of their units on their hats. Like modern uniforms, the function of those hats was to identify members of the group. Hats were the hardest articles to come by and also the biggest source of a soldier&rsquo;s pride. Officers added certain <b>flamboyant</b> touches to their hats, such as feathers or buttons. These touches soon became incorporated as part of the officially <b>sanctioned</b> uniform to signify the wearer&rsquo;s rank and position.</p>
+    <p>The Quartermaster Corps was established on June 16, 1775, the same day that George Washington took over as Commander in Chief of the Revolutionary Army. A quartermaster is the supply officer, and is responsible for the army&rsquo;s food, clothing, and equipment. The quartermaster&rsquo;s responsibility includes uniforms. In 1779, Congress gave the Commander in Chief the authority to decide exactly how the Army should be uniformed. Things the Army wears and the ways in which it wears them has become a very complicated matter since then. The quartermaster now issues newly <b>inducted</b> soldiers everything they will need, from underwear to overcoats.</p>
+    <p>There are <b>myriad</b> shoes, hats, and everything in between that are acceptable to the army. They must be worn in specific combinations depending on the job, location, and occasion if the soldier is to <b>adhere</b> to the dress code. The details are very precise; it takes more than 300 pages of instructions to cover all the rules. The army considers appearance to be an indication of discipline among its soldiers, and it takes the dress code seriously. Inspecting officers subject their <b>subordinates</b> to intense <b>scrutiny</b> and <b>censure</b> those who fail to meet standards.</p>
+    <p>Modern military uniforms emphasize functionality. Today&rsquo;s soldiers may be called upon to serve in any climate on Earth, and their clothing needs to provide the best comfort and protection possible. Soldiers in the desert, the jungle, the tropics, the Arctic, the city, and the country may look different. But the pride they feel when wearing their uniforms is the same.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F4";
+const LESSON_NUM = 114;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Final Test 4";
+const QUESTIONS = [{"q": "The <b>militants</b> in the second paragraph were", "o": ["statesmen.", "fighters.", "poets.", "royalty."], "a": 1}, {"q": "An ANTONYM for <b>impair</b> is", "o": ["weaken.", "maintain.", "improve.", "lessen."], "a": 2}, {"q": "As used in the fourth paragraph, a SYNONYM for <b>sanctioned</b> is", "o": ["copied.", "tolerated.", "forbidden.", "approved."], "a": 3}, {"q": "When soldiers are <b>inducted</b>, they are", "o": ["admitted to service.", "banned from service.", "persuaded against service.", "forced into service."], "a": 0}, {"q": "In this passage, <b>adhere</b> means", "o": ["to ignore.", "to follow.", "to consider.", "to defy."], "a": 1}, {"q": "As used in the sixth paragraph, <b>subordinates</b>", "o": ["are under someone else's command.", "are free to do as they please.", "answer to no one.", "give orders."], "a": 0}, {"q": "A SYNONYM for <b>censure</b> is", "o": ["to reward.", "to find fault.", "to praise.", "to disappoint."], "a": 1}, {"q": "Which is NOT a SYNONYM for <b>garb</b>?", "o": ["style", "fabric", "costume", "outfit"], "a": 1}, {"q": "An <b>impetus</b> is", "o": ["the cause of something.", "the result of something.", "the idea of something.", "the story of something."], "a": 0}, {"q": "An ANTONYM for <b>myriad</b> is", "o": ["certain.", "unlimited.", "boundless.", "few."], "a": 3}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

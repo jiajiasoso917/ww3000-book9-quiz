@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Final Test 2 (Lessons 1&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Final Test 2 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F2 &nbsp;·&nbsp; Questions: 10 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+<h2>The Prince of Peanuts</h2>
+    <p>In the early 1800s, cotton was the main cash crop in the southern United States. The textile industry had strong demand for the plant, which thrived in the rich soil and warm climate. Over time, constant planting of the same crop <b>depreciated</b> the nutrients in the soil. Weaker soil led to weaker crops, which led to weaker profits. By the turn of the century, southern farmers faced economic disaster. Finding the solution to a problem often requires just thinking about the problem differently. Luckily for those farmers, an agricultural scientist at the time made it his <b>crusade</b> to find out how to sell what would grow, rather than how to grow what would sell.</p>
+    <p>George Washington Carver was born <b>enslaved</b> in Missouri during the Civil War. He showed a <b>precocious</b> talent for gardening and as a boy he was known as the &ldquo;plant doctor&rdquo; to friends and neighbors. He was eager to learn, but there were no local schools for African American students. His drive for <b>erudition</b> led him to Kansas, where he graduated from high school, and then to Iowa, where he went to college to study painting and piano. His talent with plants caught the attention of the Iowa State College Department of Horticulture, where he soon was the first African American student. He graduated in 1894 and became the first African American member of the Iowa State&rsquo;s faculty that year. He gained national attention studying plant <b>blights</b>, and he was invited to join the faculty at Alabama&rsquo;s Tuskegee Institute when he finished his master&rsquo;s degree in 1896.</p>
+    <p>He knew that the <b>antecedent</b> cause of the poor soil was constant planting of cotton, which demanded nitrogen from the soil. He knew that the land needed to take a break from cotton and to grow crops that restored nitrogen, like peanuts and soybeans. He also knew that there was no demand for peanuts and soybeans. His <b>sagacious</b> solution was to create demand. He spent the rest of his career developing a <b>multitude</b> of products from the <b>array</b> of crops best suited to the area. He created hundreds of products from local crops, including adhesives, cheese, ink, paper, and shaving cream. It is a <b>fallacy</b> that Dr. Carver invented peanut butter, although he did come up with more than 300 uses for the peanut.</p>
+    <p>His work had fast, <b>tangible</b> results. Peanuts became one of the country&rsquo;s leading crops and created an industry worth $200 million before 1940. Of all his hundreds of discoveries, he only patented three. He <b>contended</b> that his purpose was to help the people of the community, not to profit from them. When he died in 1943, he left his life&rsquo;s savings to the Tuskegee Institute so that his work could continue. Southern farmers still grow cotton, but thanks to Dr. Carver&rsquo;s work and legacy, they no longer depend on it.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F2";
+const LESSON_NUM = 112;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Final Test 2";
+const QUESTIONS = [{"q": "<b>Precocious</b> people show their abilities when they are", "o": ["old.", "relaxing.", "young.", "under pressure."], "a": 2}, {"q": "In the second paragraph, <b>blights</b> means", "o": ["seeds.", "diseases.", "blooms.", "roots."], "a": 1}, {"q": "What is a problem's <b>antecedent</b>?", "o": ["its cause", "its solution", "its result", "its complication"], "a": 0}, {"q": "In the third paragraph, <b>sagacious</b> means", "o": ["bold.", "risky.", "clever.", "wise."], "a": 3}, {"q": "In this passage, <b>multitude</b> describes", "o": ["a large number of products.", "a small number of products.", "a stockpile of products.", "a demand for products."], "a": 0}, {"q": "A SYNONYM for <b>array</b> is", "o": ["a few.", "a lot.", "a sample.", "a collection."], "a": 1}, {"q": "In the fourth paragraph, <b>contended</b> means", "o": ["accepted.", "disagreed.", "disputed.", "maintained."], "a": 3}, {"q": "An ANTONYM for <b>erudition</b> is", "o": ["wisdom.", "ignorance.", "silliness.", "importance."], "a": 1}, {"q": "A <b>crusade</b> takes place over what period of time?", "o": ["instantly", "a little while", "a long time", "forever"], "a": 2}, {"q": "The <b>tangible</b> nature of Dr. Carver's work means the results could be", "o": ["touched.", "seen.", "guessed at.", "deduced."], "a": 0}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

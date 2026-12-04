@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Midterm Test 1 (Lessons 1&ndash;10)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Midterm Test 1 (Lessons 1&ndash;10)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: M1 &nbsp;·&nbsp; Questions: 10 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+<h2>Absolute Power Corrupts Absolutely</h2>
+    <p>How did Maximilien Robespierre, a country lawyer devoted to protecting the oppressed and <b>impoverished</b>, come to <b>embody</b> the horror of the darkest days of the French Revolution? As a young lawyer in his hometown of Arras, he sought to &ldquo;pursue with vengeful words those who, without pity for humanity, enjoy the suffering of others.&rdquo; While serving as a judge in 1782, he was <b>incapacitated</b> with despair at having to pronounce a death sentence. He found the responsibility of ending a person&rsquo;s life so <b>traumatic</b> that he resigned his position as a judge and returned to his law practice.</p>
+    <p>He was known to his <b>contemporaries</b> as &ldquo;the Incorruptible.&rdquo; While he was known to be moral and honest, he was certainly not humble. He published pamphlets about his successes in the courtroom to enhance his reputation and <b>disseminate</b> news of his triumphs.</p>
+    <p>In 1789, the king called a meeting of the Estates-General to hear the people&rsquo;s complaints, and Robespierre was sent to represent his province at the meeting. A Paris mob soon stormed the Bastille, a prison where people were jailed for their political beliefs. The Revolution was underway.</p>
+    <p>Robespierre wanted a new government and spent the next few years making speeches calling for the king&rsquo;s execution. His speeches were long and confusing, but he was a persuasive <b>orator</b> nonetheless. King Louis XVI was beheaded in early 1793. Later that year, Robespierre won an appointment to the Committee of Public Safety, his first official position. The period from that appointment until Robespierre&rsquo;s death was known as the Reign of Terror.</p>
+    <p>Until his appointment on the Committee, Robespierre dealt with his opposition peacefully. With the power that came with his new position, he found that the guillotine was a fast, permanent solution to the problem of his <b>detractors</b>. He came to regard any challenge to his authority as an <b>affront</b> to France, which he served with such <b>magnanimity</b>. He perceived personal attacks on him as attacks on France. The ego he showed years earlier now demanded the executions of his enemies.</p>
+    <p>Earlier in his career he considered himself to be the protector of the downtrodden. After being appointed to the Committee, he began to consider himself to be the protector of the nation. The notion of the death penalty had once made him physically sick. He came to use it with shocking frequency, sending thousands&mdash;all &ldquo;enemies of France&rdquo;&mdash;to their deaths in less than a year. He believed he knew absolutely what his country needed, and he was not <b>encumbered</b> by doubt, pity, or remorse. At what seemed to be the height of his power, in the summer of 1794, his surviving enemies found the strength to arrest him and condemn him, along with a handful of supporters, to the guillotine. The Reign of Terror died with him.</p>
+    <p>Robespierre <b>cleaved</b> tightly to the belief that his actions were what his country demanded. His <b>dogma</b> and his methods made him the <b>despotic</b> forerunner to such nationalistic twentieth-century dictators as Hitler, Mussolini, and Stalin. He is remembered as the architect of the Reign of Terror. If he had possessed a little humility, he might be remembered as the father of modern France.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "M1";
+const LESSON_NUM = 101;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Midterm Test 1";
+const QUESTIONS = [{"q": "In this passage, <b>embody</b> means", "o": ["represent.", "champion.", "celebrate.", "endorse."], "a": 0}, {"q": "In the first paragraph, <b>incapacitated</b> means", "o": ["made angry.", "made sick.", "made strong.", "made helpless."], "a": 3}, {"q": "When did Robespierre's <b>contemporaries</b> live?", "o": ["before he did", "at the same time he did", "after he did", "in a different time than he did"], "a": 1}, {"q": "An <b>orator</b>", "o": ["listens.", "gestures.", "speaks.", "writes."], "a": 2}, {"q": "An ANTONYM for <b>detractors</b> is", "o": ["supporters.", "enemies.", "opponents.", "hecklers."], "a": 0}, {"q": "A SYNONYM for <b>magnanimity</b> is", "o": ["deceitfulness.", "meanness.", "selfishness.", "selflessness."], "a": 3}, {"q": "In the seventh paragraph, \"<b>cleaved</b> tightly to\" means", "o": ["ignored.", "abandoned.", "stood by.", "endorsed."], "a": 2}, {"q": "Robespierre's <b>dogma</b> was something he", "o": ["believed to be true.", "believed to be desirable.", "believed to be worthwhile.", "believed to be wrong."], "a": 0}, {"q": "What is a <b>despotic</b> leader like?", "o": ["kind", "tyrannical", "generous", "enlightened"], "a": 1}, {"q": "An ANTONYM for <b>impoverished</b> is", "o": ["modest.", "influential.", "needy.", "wealthy."], "a": 3}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

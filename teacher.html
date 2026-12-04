@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教师后台 · WW3000 Book 9 成绩</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;max-width:1000px;margin:0 auto;padding:20px;color:#111}
+  h1{font-size:22px} h2{font-size:17px;margin-top:28px}
+  .hidden{display:none}
+  label{display:block;margin:10px 0}
+  input,select,button{font-size:15px;padding:8px 10px}
+  button{cursor:pointer}
+  .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:12px 0}
+  .filters label{margin:0}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+  th,td{border:1px solid #ccc;padding:6px 8px;text-align:left}
+  th{background:#eef3f0}
+  .muted{color:#666;font-size:13px}
+  .err{color:#b00020}
+  #gate{max-width:360px;margin:60px auto;text-align:center}
+</style>
+</head>
+<body>
+<div id="gate">
+  <h1>教师后台 · WW3000 Book 9</h1>
+  <p class="muted">请输入教师密码查看学生成绩。</p>
+  <label>密码 <input id="pw" type="password" inputmode="numeric" autocomplete="off"></label>
+  <button onclick="unlock()">进入</button>
+  <p id="pwErr" class="err hidden">密码不对，请再试一次。</p>
+</div>
+
+<div id="app" class="hidden">
+  <h1>教师后台 · WW3000 Book 9 成绩</h1>
+  <p class="muted">成绩按提交时间倒序排列。改指定课请去 Supabase dashboard 的 Table Editor 里改 assignments 表。</p>
+  <div class="filters">
+    <label>册 <select id="fBook">
+      <option value="">全部</option>
+      <option value="book4">Book 4</option>
+      <option value="book5">Book 5</option>
+      <option value="book6">Book 6</option>
+      <option value="book7">Book 7</option>
+      <option value="book8">Book 8</option>
+      <option value="book9">Book 9</option>
+    </select></label>
+    <label>班级 <select id="fClass"><option value="">全部</option></select></label>
+    <label>课 <select id="fLesson"><option value="">全部</option></select></label>
+    <label>姓名 <input id="fName" placeholder="输入姓名筛选"></label>
+    <button onclick="loadResults()">刷新</button>
+    <button onclick="exportCSV()">导出 CSV</button>
+    <button onclick="lock()">退出</button>
+  </div>
+  <p id="count" class="muted"></p>
+  <p id="loadErr" class="err hidden"></p>
+  <table>
+    <thead><tr><th>姓名</th><th>班级</th><th>册</th><th>课</th><th>分数</th><th>答对</th><th>总题</th><th>提交时间</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <h2>当前指定课（只读）</h2>
+  <p class="muted">assignments 表：每个班当前指定做的课。改动请去 Supabase dashboard 的 Table Editor。</p>
+  <table>
+    <thead><tr><th>班级</th><th>册</th><th>课</th></tr></thead>
+    <tbody id="assignRows"></tbody>
+  </table>
+</div>
+
+<script>
+// ---- Settings (top of file) ----
+const SUPABASE_URL = "https://eevflnkhcramoqaxvooo.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVldmZsbmtoY3JhbW9xYXh2b29vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMjA0NzEsImV4cCI6MjExMTg5NjQ3MX0.T5_9D7rtUAmsTPzGbrZ7VSXoavaPHI2YyvEx_VRhzQY";
+const TEACHER_PASSWORD = "466593";
+const DEFAULT_BOOK = "book9";
+const LESSONS = ["L1","L2","L3","L4","L5","L6","L7","L8","L9","L10","L11","L12","L13","L14","L15","L16","L17","L18","L19","L20","midterm1","midterm2","final1","final2","final3","final4"];
+
+let allRows = [];
+
+function unlock(){
+  const v = document.getElementById('pw').value.trim();
+  if(v === TEACHER_PASSWORD){
+    sessionStorage.setItem('ww3000-teacher','1');
+    showApp();
+  } else {
+    document.getElementById('pwErr').classList.remove('hidden');
+  }
+}
+function lock(){
+  sessionStorage.removeItem('ww3000-teacher');
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('gate').classList.remove('hidden');
+  document.getElementById('pw').value = '';
+}
+function showApp(){
+  document.getElementById('gate').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('fBook').value = DEFAULT_BOOK;
+  const ls = document.getElementById('fLesson');
+  LESSONS.forEach(function(l){
+    const o = document.createElement('option'); o.value = l; o.textContent = l; ls.appendChild(o);
+  });
+  loadResults();
+  loadAssignments();
+}
+document.getElementById('pw').addEventListener('keydown', function(e){ if(e.key === 'Enter') unlock(); });
+['fBook','fClass','fLesson'].forEach(function(id){
+  document.getElementById(id).addEventListener('change', renderRows);
+});
+document.getElementById('fName').addEventListener('input', renderRows);
+if(sessionStorage.getItem('ww3000-teacher') === '1'){ showApp(); }
+
+function headers(){
+  return {'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY};
+}
+async function loadResults(){
+  const err = document.getElementById('loadErr');
+  err.classList.add('hidden');
+  try{
+    const res = await fetch(SUPABASE_URL + '/rest/v1/results?select=*&order=submitted_at.desc&limit=1000', {headers: headers()});
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    allRows = await res.json();
+    const classes = [...new Set(allRows.map(function(r){ return r.class; }).filter(Boolean))].sort();
+    const sel = document.getElementById('fClass');
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">全部</option>';
+    classes.forEach(function(c){
+      const o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o);
+    });
+    sel.value = cur;
+    renderRows();
+  }catch(e){
+    err.textContent = '读取成绩失败：' + e.message + '。如果是 Supabase 免费项目超过 7 天没人用被暂停了，去 dashboard 里唤醒一下再刷新。';
+    err.classList.remove('hidden');
+  }
+}
+function filteredRows(){
+  const b = document.getElementById('fBook').value;
+  const c = document.getElementById('fClass').value;
+  const l = document.getElementById('fLesson').value;
+  const n = document.getElementById('fName').value.trim();
+  return allRows.filter(function(r){
+    return (!b || r.book === b) && (!c || r.class === c) && (!l || r.lesson === l)
+      && (!n || (r.name || '').indexOf(n) !== -1);
+  });
+}
+function renderRows(){
+  const rows = filteredRows();
+  document.getElementById('count').textContent = '共 ' + rows.length + ' 条（全部 ' + allRows.length + ' 条）';
+  const tb = document.getElementById('rows');
+  tb.innerHTML = '';
+  rows.forEach(function(r){
+    const tr = document.createElement('tr');
+    const t = r.submitted_at ? new Date(r.submitted_at).toLocaleString() : '';
+    [r.name, r.class, r.book, r.lesson, r.score, r.correct_count, r.total_count, t].forEach(function(v){
+      const td = document.createElement('td');
+      td.textContent = (v === null || v === undefined) ? '' : v;
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+}
+async function loadAssignments(){
+  try{
+    const res = await fetch(SUPABASE_URL + '/rest/v1/assignments?select=*&order=class.asc,book.asc,lesson.asc&limit=500', {headers: headers()});
+    if(!res.ok) return;
+    const rows = await res.json();
+    const tb = document.getElementById('assignRows');
+    tb.innerHTML = '';
+    if(!rows.length){
+      tb.innerHTML = '<tr><td colspan="3" class="muted">还没有指定课。请去 Supabase dashboard 的 Table Editor 在 assignments 表里加一行（班级、册、课）。</td></tr>';
+      return;
+    }
+    rows.forEach(function(r){
+      const tr = document.createElement('tr');
+      [r.class, r.book, r.lesson].forEach(function(v){
+        const td = document.createElement('td');
+        td.textContent = (v === null || v === undefined) ? '' : v;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  }catch(e){ /* assignments list is optional */ }
+}
+function exportCSV(){
+  const rows = filteredRows();
+  const head = ['name','class','book','lesson','score','correct_count','total_count','submitted_at'];
+  const esc = function(v){
+    if(v === null || v === undefined) return '';
+    const s = String(v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  const lines = [head.join(',')];
+  rows.forEach(function(r){
+    lines.push(head.map(function(h){ return esc(r[h]); }).join(','));
+  });
+  const blob = new Blob(["\uFEFF" + lines.join('\n')], {type: 'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  const d = new Date();
+  const pad = function(x){ return String(x).padStart(2, '0'); };
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ww3000-results-' + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>

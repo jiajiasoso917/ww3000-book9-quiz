@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 13 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 13 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L13 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L13";
+const LESSON_NUM = 13;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. The song's rise to the top of the chart had been meteoric.", "o": ["slow", "indirect", "fast", "surprising"], "a": 2}, {"q": "Find a SYNONYM for each bold word. Taylor's precocity in music had emerged by his third birthday.", "o": ["aptitude", "intuition", "reputation", "enjoyment"], "a": 0}, {"q": "Find a SYNONYM for each bold word. The science club was thrilled by the lab's proffer of meeting space and experimental materials.", "o": ["suggestion", "offer", "request", "mention"], "a": 1}, {"q": "Find a SYNONYM for each bold word. To distinguish himself from his voluble twin, Brett tried to be more succinct.", "o": ["quiet", "wordy", "concise", "kind"], "a": 2}, {"q": "Find a SYNONYM for each bold word. Jesse faced the principal with trepidation.", "o": ["dread", "confidence", "relaxation", "anger"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Jack grew weary of Bobby's always deprecating any new idea.", "o": ["criticizing", "belittling", "embracing", "ignoring"], "a": 2}, {"q": "Find an ANTONYM for each bold word. Try not to discomfit newcomers with too many personal questions.", "o": ["calm", "embarrass", "taunt", "perplex"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Maria was careful not to trip on the rift in the sidewalk.", "o": ["crack", "break", "turn", "repair"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Isabella's overbearing manner annoyed her coworkers.", "o": ["pushy", "submissive", "domineering", "arrogant"], "a": 1}, {"q": "Find an ANTONYM for each bold word. Getting a flat tire on the way to a job interview is particularly untoward.", "o": ["favorable", "unlucky", "frustrating", "ominous"], "a": 0}, {"q": "A child is most likely to remonstrate with a parent about which of the following?", "o": ["bedtime", "playtime", "lunchtime", "anytime"], "a": 0}, {"q": "A virtuoso performance is most likely to be", "o": ["funny.", "boring.", "long.", "excellent."], "a": 3}, {"q": "Blandishments are not intended to", "o": ["coax.", "persuade.", "threaten.", "convince."], "a": 2}, {"q": "A sylvan setting is full of", "o": ["animals.", "buildings.", "lakes.", "trees."], "a": 3}, {"q": "Which of the following is a solicitous friend least likely to do?", "o": ["forget your birthday", "help you move", "visit you in the hospital", "cheer you up"], "a": 0}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

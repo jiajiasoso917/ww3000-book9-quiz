@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 3 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 3 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L3 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L3";
+const LESSON_NUM = 3;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. Maria consecrated her energies to creating health care for everyone.", "o": ["fragmented", "split", "wasted", "devoted"], "a": 3}, {"q": "Find a SYNONYM for each bold word. My only clue about what was bothering him was the one allusion he made to his job.", "o": ["reference", "expression", "request", "invitation"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Speeding in neighborhoods at night without headlights shows a wanton disregard for the safety of people who may be walking.", "o": ["ignorant", "unaware", "immoral", "accidental"], "a": 2}, {"q": "Find a SYNONYM for each bold word. The conqueror sought subjugation of the conquered.", "o": ["liberty", "freedom", "control", "triumph"], "a": 2}, {"q": "Find a SYNONYM for each bold word. Tasneem exhorted her friends not to smoke.", "o": ["advised", "requested", "asked", "urged"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Martin's mother worried about her feckless son.", "o": ["careful", "irresponsible", "lazy", "careless"], "a": 0}, {"q": "Find an ANTONYM for each bold word. He presented the corsage in a stilted manner.", "o": ["natural", "artificial", "stiff", "formal"], "a": 0}, {"q": "Find an ANTONYM for each bold word. The wanton kittens found homes quickly.", "o": ["playful", "merry", "somber", "frolicsome"], "a": 2}, {"q": "Find an ANTONYM for each bold word. Maureen found that the trick to babysitting was to dote on the children.", "o": ["spoil", "deny", "pamper", "indulge"], "a": 1}, {"q": "Find an ANTONYM for each bold word. Nathan's pensive moods never last long.", "o": ["thoughtful", "active", "meditative", "reflective"], "a": 1}, {"q": "Someone implicated in a crime is likely to be", "o": ["victimized.", "lying.", "judging.", "accused."], "a": 3}, {"q": "Which of the following least describes dissemination?", "o": ["collecting", "scattering", "spreading", "dispersing"], "a": 0}, {"q": "\"The trauma of being orphaned as a child\" describes what kind of shock?", "o": ["physical", "moral", "emotional", "spiritual"], "a": 2}, {"q": "Which of the following is least likely to be a lamentation?", "o": ["a poem", "a song", "an essay", "a statue"], "a": 3}, {"q": "Monetary is least likely to describe", "o": ["language.", "money.", "currency.", "coinage."], "a": 0}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

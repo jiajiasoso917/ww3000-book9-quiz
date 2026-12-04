@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 10 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 10 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L10 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L10";
+const LESSON_NUM = 10;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. Tuition at certain state schools is gratis to military veterans.", "o": ["conditional", "costly", "free", "restricted"], "a": 2}, {"q": "Find a SYNONYM for each bold word. Volunteers donate their time without expecting to be remunerated.", "o": ["paid", "billed", "charged", "gifted"], "a": 0}, {"q": "Find a SYNONYM for each bold word. The community will be the beneficiary of the money for the botanical gardens.", "o": ["manager", "patron", "donor", "receiver"], "a": 3}, {"q": "Find a SYNONYM for each bold word. The community center solicited canned goods for the food bank.", "o": ["requested", "denied", "endorsed", "lured"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Since none of them won the competition, the class commiserated together.", "o": ["celebrated", "sympathized", "distracted", "gloated"], "a": 1}, {"q": "Find an ANTONYM for each bold word. The choral group garnered several rave reviews at the state competition.", "o": ["collected", "distributed", "gathered", "earned"], "a": 1}, {"q": "Find an ANTONYM for each bold word. The paper recycling campaign had been Mr. Horowitz's pet project since its inception.", "o": ["start", "middle", "end", "duration"], "a": 2}, {"q": "Find an ANTONYM for each bold word. The surgeon had to amputate Mel's fingertip to save his hand.", "o": ["sever", "remove", "reattach", "bandage"], "a": 2}, {"q": "Find an ANTONYM for each bold word. Howie felt magnanimous as long as there was money in his pocket.", "o": ["selfish", "generous", "giving", "kind"], "a": 0}, {"q": "Find an ANTONYM for each bold word. The bureau blocked a practicable exit.", "o": ["useable", "useless", "functional", "ornamental"], "a": 1}, {"q": "Friends told her \"all things happen for a reason\" so often during her ordeal that the sentiment became trite. What best describes the sentiment?", "o": ["fresh", "new", "overused", "original"], "a": 2}, {"q": "There are myriads of fish in the sea. Which of the following best describes the fish?", "o": ["scarce", "abundant", "rare", "extinct"], "a": 1}, {"q": "Which of the following is most likely to be amputated?", "o": ["appendix", "tonsils", "tooth", "toe"], "a": 3}, {"q": "Which does not describe an aptitude?", "o": ["talent", "ability", "challenge", "gift"], "a": 2}, {"q": "Which of the following is true of a boon? It is", "o": ["welcome.", "unwanted.", "inconvenient.", "dreaded."], "a": 0}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

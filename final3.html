@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Final Test 3 (Lessons 1&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Final Test 3 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F3 &nbsp;·&nbsp; Questions: 10 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+<h2>Easy Come, Easy Go</h2>
+    <p>Andrew Carnegie lived the American Dream. Born in Scotland in 1835, Carnegie and his family struggled as machines took the place of skilled labor in weaving, which was his father&rsquo;s trade. They came to America and settled in Pennsylvania when Carnegie was a teenager, and he soon found work in the railroad industry. He was already a rich man at 37 years old when he learned of a method for making the large quantities of steel the modern world was demanding. With wealth earned from making steel, he was able to give the world much more than building materials.</p>
+    <p>Carnegie&rsquo;s partner in the steel business, Henry Clay Frick, was interested in profits as well as power. He believed in running his business the way he wanted and felt that the factory workers had no right to a say in the matter. On the other hand, Carnegie had written essays in which he supported the right of workers to form unions to protect their own interests. Frick&rsquo;s normal response to pressure from unions was to absolutely refuse to <b>concede</b> their demands. Carnegie was interested in keeping the steel moving, and during one dispute with labor, he issued Frick an <b>injunction</b> to grant the union its demands and get the workers back to the factory.</p>
+    <p>Never <b>complacent</b>, Carnegie was always looking for better ways to do things. He wanted equipment of the highest <b>caliber</b>, on the cutting edge of technology. Better machines meant fewer employees were needed, but the strong unions prevented the company from letting anyone go. This time, Carnegie told Frick to handle it however he thought best, but not to give in. Carnegie and Frick wanted to do away with the union and <b>subjugate</b> its workers. The workers not only walked out, but they also tried to stop the factory from operating with replacements. Armed guards were brought in to protect the replacement workers, and a long, violent battle resulted. In the end, the state military had to step in to return control of the factory to its owners. Carnegie had won the fight, but the damage to his reputation as a champion for labor was done.</p>
+    <p>He did not want to be known as the man who went back on his word and betrayed the working class. In his later years, he focused his energy and fortune on making the world a better place. He wanted to achieve world peace, and <b>subsidized</b> those institutions he felt would advance that goal. The legacy of his philanthropy is <b>manifest</b> in the universities, libraries, hospitals, parks, and concert halls that bear his name.</p>
+    <p>Though he donated funds for nearly 3,000 libraries, his most notable gift may be a performance hall in New York City. Carnegie Hall opened its doors in 1891 and has hosted the world&rsquo;s <b>virtuoso</b> musicians for more than a century. A performance at Carnegie Hall is considered by many to be the <b>zenith</b> of a career in the performing arts. Some of his other donations were considered <b>eccentric</b> even by those that received them. In 1904, on a tour of Princeton University&rsquo;s athletic facilities, he had an idea. He decided that Princeton needed a lake where students could row to take their minds off of football, a sport of which he disapproved. Two years later, there was a three-mile lake at Princeton.</p>
+    <p>By the time he died in 1919, he had given away more than $350 million. Since then, the organizations he founded have given away over $2 billion. A <b>quirk</b> in his nature was that he disapproved of stockpiling wealth, yet he was the richest man of his time. He had a gift for gathering money, but it was balanced by the gifts he gave from it.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F3";
+const LESSON_NUM = 113;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Final Test 3";
+const QUESTIONS = [{"q": "To <b>concede</b> to labor's demands, Frick would have", "o": ["ignored them.", "granted them.", "negotiated over them.", "denied them."], "a": 1}, {"q": "In the third paragraph, <b>caliber</b> means", "o": ["excellence.", "expense.", "value.", "rarity."], "a": 0}, {"q": "An ANTONYM for <b>subjugate</b> is", "o": ["liberate.", "enslave.", "empower.", "subdue."], "a": 0}, {"q": "A SYNONYM for <b>subsidize</b> is", "o": ["authorize.", "finance.", "plan.", "organize."], "a": 1}, {"q": "In this passage, <b>virtuoso</b> describes", "o": ["the most.", "the least.", "the best.", "the worst."], "a": 2}, {"q": "A SYNONYM for <b>zenith</b> is", "o": ["edge.", "bottom.", "middle.", "top."], "a": 3}, {"q": "In the fifth paragraph, <b>eccentric</b> means", "o": ["odd.", "ordinary.", "generous.", "unpredictable."], "a": 0}, {"q": "An ANTONYM for <b>complacent</b> is", "o": ["dissatisfied.", "happy.", "content.", "curious."], "a": 0}, {"q": "Which is NOT a SYNONYM for <b>manifest</b>?", "o": ["apparent", "visible", "suggested", "evinced"], "a": 2}, {"q": "An ANTONYM for <b>injunction</b> is", "o": ["order.", "demand.", "request.", "idyll."], "a": 2}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 11 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 11 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L11 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L11";
+const LESSON_NUM = 11;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. Terri has an a version to cold-blooded animals.", "o": ["fondness", "warmness", "opposition", "attraction"], "a": 2}, {"q": "Find a SYNONYM for each bold word. Chalmers works two jobs to defray the cost of his education and avoid borrowing.", "o": ["pay", "defer", "extend", "forgive"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Personal computers have superseded typewriters as the most popular tool for word processing.", "o": ["dominated", "subjugated", "joined", "replaced"], "a": 3}, {"q": "Find a SYNONYM for each bold word. The administration was caught off guard by the furor over the decision to stop offering the salad bar in the cafeteria.", "o": ["uproar", "silence", "calm", "serenity"], "a": 0}, {"q": "Find a SYNONYM for each bold word. The manager wrote the weekly schedule on a calendar so it would be tangible for all involved.", "o": ["vague", "understandable", "indistinct", "uncertain"], "a": 1}, {"q": "Find an ANTONYM for each bold word. Waiting until the last minute to register meant Terry had to choose from the paucity of elective options that were still available.", "o": ["abundance", "scarcity", "insufficiency", "lack"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Dad tried to provide one last idyllic summer weekend before school started again.", "o": ["calm", "pleasant", "carefree", "traumatic"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Among the amenities in the community were all the shops within walking distance.", "o": ["comforts", "detriments", "bonuses", "conveniences"], "a": 1}, {"q": "Find an ANTONYM for each bold word. Complacency is the enemy of improvement.", "o": ["concern", "satisfaction", "contentment", "calm"], "a": 0}, {"q": "Find an ANTONYM for each bold word. The formula failed because it was based on a fallacious assumption.", "o": ["wrong", "mistaken", "correct", "untrue"], "a": 2}, {"q": "What remains after an animal has decomposed?", "o": ["roots", "sprouts", "skin", "elements"], "a": 3}, {"q": "Which of the following does not describe a facetious remark's tone?", "o": ["serious", "joking", "playful", "kidding"], "a": 0}, {"q": "In paying attention to amenities, one would not display", "o": ["manners.", "courtesy.", "aggression.", "politeness."], "a": 2}, {"q": "Where are things envisaged?", "o": ["in books", "in the mind", "in photographs", "in museums"], "a": 1}, {"q": "Which of the following is the least porous?", "o": ["sponge", "marble", "Swiss cheese", "cotton ball"], "a": 1}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

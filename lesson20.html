@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 20 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 20 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L20 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L20";
+const LESSON_NUM = 20;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. The letter looked to be from my long-lost uncle, but my mother suspected that it was bogus.", "o": ["overwhelming", "genuine", "friendly", "fake"], "a": 3}, {"q": "Find a SYNONYM for each bold word. The ascendancy of the automobile meant the demise of the horse-drawn buggy.", "o": ["revival", "end", "beginning", "decline"], "a": 1}, {"q": "Find a SYNONYM for each bold word. Sara devised a plan that would allow us to visit roadside attractions along our route from Florida to Washington.", "o": ["formed", "copied", "borrowed", "bought"], "a": 0}, {"q": "Find a SYNONYM for each bold word. News of Carl's delay evinced a frown from his grandfather.", "o": ["displayed", "expressed", "provoked", "demanded"], "a": 2}, {"q": "Find a SYNONYM for each bold word. Will was intimidated by the sheer weight of the to me assigned that week.", "o": ["experiment", "book", "essay", "problem"], "a": 1}, {"q": "Find an ANTONYM for each bold word. Not all decisions are irrevocable.", "o": ["permanent", "changeable", "correct", "unquestionable"], "a": 1}, {"q": "Find an ANTONYM for each bold word. Martial law was imposed in Hawaii after the bombing of Pearl Harbor.", "o": ["civil", "military", "wartime", "army"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Taking pleasure in mundane details is key to happiness.", "o": ["normal", "usual", "extraordinary", "boring"], "a": 2}, {"q": "Find an ANTONYM for each bold word. Dawn patronized her older brother by reminding him to wear a coat and gloves.", "o": ["insulted", "condescended", "belittled", "respected"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Several witnesses refuted her claim that she had never been in the restaurant before the robbery.", "o": ["proved", "supported", "suggested", "denied"], "a": 0}, {"q": "A quirk of fate is most likely to be", "o": ["sudden.", "predictable.", "unremarkable.", "uninteresting."], "a": 0}, {"q": "The United States sometimes uses economic sanctions to try to influence policy in other countries. Sanctions are", "o": ["problems.", "unfair.", "actions.", "situations."], "a": 2}, {"q": "Which best describes an object that is enshrined?", "o": ["dangerous", "fragile", "worthless", "valued"], "a": 3}, {"q": "Which of the following is least likely to be considered memorabilia?", "o": ["a Beatles poster", "an Eisenhower campaign button", "today's newspaper", "an old movie costume"], "a": 2}, {"q": "A querulous person is most likely to", "o": ["complain.", "approve.", "compliment.", "flatter."], "a": 0}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

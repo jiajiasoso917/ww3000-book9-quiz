@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 9 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 9 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L9 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L9";
+const LESSON_NUM = 9;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. Radiocarbon dating is used to establish the antiquity of artifacts.", "o": ["value", "beauty", "demand", "age"], "a": 3}, {"q": "Find a SYNONYM for each bold word. The teammates appraised each other's performances.", "o": ["evaluated", "admired", "polished", "studied"], "a": 0}, {"q": "Find a SYNONYM for each bold word. The neighbors reposed their trust in small claims court to decide who was responsible for the fence.", "o": ["withheld", "placed", "removed", "lost"], "a": 1}, {"q": "Find a SYNONYM for each bold word. Dan used his biggest knife to cleave the watermelon into halves.", "o": ["split", "mend", "shatter", "merge"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Roger had a hard time identifying his nondescript umbrella in the lost-and-found.", "o": ["ornate", "unusual", "flamboyant", "plain"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Daria took care with her guest list to make sure conversation at her dinner parties was always scintillating.", "o": ["animated", "lively", "brilliant", "dull"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Detectives scrutinized the accident scene before preparing their report.", "o": ["examined", "glimpsed", "investigated", "inspected"], "a": 1}, {"q": "Find an ANTONYM for each bold word. Music purists depreciate new fusion styles.", "o": ["endorse", "be little", "disparage", "insult"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Synthetic fabrics offer both advantages and disadvantages over cotton and wool.", "o": ["artificial", "shiny", "fake", "natural"], "a": 3}, {"q": "Find an ANTONYM for each bold word. A facsimile of the signed contract was all the banker needed to begin processing the loan.", "o": ["forgery", "original", "replica", "copy"], "a": 1}, {"q": "Allure refers to the power to", "o": ["trap.", "deceive.", "attract.", "repel."], "a": 2}, {"q": "Transmuting is most closely related to", "o": ["balancing.", "creating.", "changing.", "maintaining."], "a": 2}, {"q": "Which of the following is most likely to have facets?", "o": ["an emerald", "a pearl", "a band", "a nugget"], "a": 0}, {"q": "If something is impervious, it is", "o": ["vulnerable.", "unaffected.", "disrupted.", "penetrated."], "a": 1}, {"q": "Which of the following does not describe a quandary?", "o": ["uncertainty", "doubt", "puzzlement", "confidence"], "a": 3}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

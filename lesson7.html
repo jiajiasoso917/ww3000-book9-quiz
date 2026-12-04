@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 7 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 7 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L7 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L7";
+const LESSON_NUM = 7;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. Lisa became more voluble as she got more excited.", "o": ["loud", "chatty", "shy", "reserved"], "a": 1}, {"q": "Find a SYNONYM for each bold word. Marcus deemed it necessary to spend all weekend preparing his presentation.", "o": ["suspected", "imagined", "doubted", "considered"], "a": 3}, {"q": "Find a SYNONYM for each bold word. You can collect exorbitant fees for doing something everyone needs done but no one wants to do.", "o": ["excessive", "reasonable", "inexpensive", "expected"], "a": 0}, {"q": "Find a SYNONYM for each bold word. The organization offered a subsidy to researchers willing to study pond scum.", "o": ["loan", "plan", "license", "grant"], "a": 3}, {"q": "Find a SYNONYM for each bold word. Yvette belittled her contribution to the success of the project.", "o": ["minimized", "complimented", "flattered", "inflated"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Paul expected a censure for being out past curfew.", "o": ["approval", "disapproval", "criticism", "judgment"], "a": 0}, {"q": "Find an ANTONYM for each bold word. The tree is moribund.", "o": ["growing", "dying", "ailing", "falling"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Alex was uncomfortable seeing amorous displays in public.", "o": ["friendly", "romantic", "fickle", "hateful"], "a": 3}, {"q": "Find an ANTONYM for each bold word. He used his bonus to treat his parents to a sumptuous dinner.", "o": ["luxurious", "extravagant", "expensive", "meager"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Unfortunately, Greg is likely to divulge other people's secrets.", "o": ["reveal", "conceal", "disclose", "tell"], "a": 1}, {"q": "Who is most likely to issue an injunction prohibiting something?", "o": ["a judge", "a boss", "a friend", "a principal"], "a": 0}, {"q": "Fateful refers to something's", "o": ["consequences.", "validity.", "truth.", "luck."], "a": 0}, {"q": "An ingrate lacks", "o": ["attitude.", "gratitude.", "manners.", "friends."], "a": 1}, {"q": "In which class are you most likely to study a motif?", "o": ["history", "math", "literature", "science"], "a": 2}, {"q": "To ex postulate is to attempt to", "o": ["denounce.", "convince.", "dissuade.", "dominate."], "a": 2}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

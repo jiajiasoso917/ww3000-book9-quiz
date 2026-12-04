@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 8 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 8 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L8 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L8";
+const LESSON_NUM = 8;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. Marilyn's demeanor was affected by years in prison.", "o": ["appearance", "outfit", "behavior", "expression"], "a": 2}, {"q": "Find a SYNONYM for each bold word. It is easier to renew your license than to let it lapse and get it reinstated.", "o": ["expire", "slip", "disappear", "continue"], "a": 0}, {"q": "Find a SYNONYM for each bold word. The Food and Drug Administration is the definitive authority on nutrition.", "o": ["initial", "likely", "possible", "final"], "a": 3}, {"q": "Find a SYNONYM for each bold word. Be careful not to affront your elders with offensive jokes.", "o": ["insult", "flatter", "inform", "suggest"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Barry's habit of gossiping made him a pariah to those he talked about.", "o": ["enemy", "outcast", "insider", "friend"], "a": 1}, {"q": "Find an ANTONYM for each bold word. The five minutes after the last bell on the last day of school were the most raucous the school had known all year.", "o": ["boisterous", "serene", "noisy", "disorderly"], "a": 1}, {"q": "Find an ANTONYM for each bold word. When not studying or spending time with friends, Pat enjoyed his avocation of collecting first-edition books.", "o": ["hobby", "career", "pastime", "investment"], "a": 1}, {"q": "Find an ANTONYM for each bold word. It helps to be erudite in many topics to win trivia contests.", "o": ["ignorant", "learned", "knowledgeable", "smart"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Carolyn enjoyed guiding her protégé.", "o": ["accomplice", "peer", "student", "mentor"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Her adroit handling of the race car made it look easy.", "o": ["clumsy", "skillful", "clever", "adept"], "a": 0}, {"q": "A militant is one who is ready to", "o": ["debate.", "picket.", "negotiate.", "fight."], "a": 3}, {"q": "A lapse in memory will cause you to", "o": ["think.", "lie.", "forget.", "remember."], "a": 2}, {"q": "Who is most likely to be inducted?", "o": ["a president", "a mechanic", "a gardener", "a secretary"], "a": 0}, {"q": "Which of the following best describes something that is tacit?", "o": ["communicated", "spoken", "implied", "expressed"], "a": 2}, {"q": "Which word does not describe crusading?", "o": ["passionate", "easy", "struggling", "prolonged"], "a": 1}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 15 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 15 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L15 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L15";
+const LESSON_NUM = 15;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. Many long hours practicing were antecedent to Kerri's triumph at the tournament.", "o": ["unrelated", "preceding", "coincidental", "subsequent"], "a": 1}, {"q": "Find a SYNONYM for each bold word. Breaking her previous record by several seconds was indubitable proof that the sprinter had been training seriously.", "o": ["unquestionable", "likely", "probable", "suspicious"], "a": 0}, {"q": "Find a SYNONYM for each bold word. We gathered enough momentum on the downhill part of the trail to carry us up the hill at the end.", "o": ["energy", "determination", "breath", "support"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Dark clouds represented a potential flaw in the plan for a perfect day outdoors.", "o": ["growing", "unexpected", "unlikely", "possible"], "a": 3}, {"q": "Find a SYNONYM for each bold word. Her mother insisted that Rachel begin to exercise her volition in every day matters.", "o": ["power", "choice", "reason", "responsibility"], "a": 1}, {"q": "Find an ANTONYM for each bold word. The divide between industrialized and developing nations is accentuated by the infant mortality rate.", "o": ["emphasized", "minimized", "intensified", "stressed"], "a": 1}, {"q": "Find an ANTONYM for each bold word. A classical music aficionado, Derrick had season tickets to the symphony.", "o": ["detractor", "fan", "supporter", "follower"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Sam had a visceral reaction to the Holocaust documentary.", "o": ["powerful", "strong", "mild", "allergic"], "a": 2}, {"q": "Find an ANTONYM for each bold word. Melissa was frustrated by the disingenuous way Liz cancelled their plans.", "o": ["awkward", "insincere", "indirect", "straightforward"], "a": 3}, {"q": "Find an ANTONYM for each bold word. The family became jaded about eating lobster after a year in Maine.", "o": ["weary", "excited", "dulled", "distrustful"], "a": 1}, {"q": "Centrifugal has to do with something's relative position to the", "o": ["edge.", "corner.", "center.", "surface."], "a": 2}, {"q": "Origami is the Japanese art of making convoluted shapes from single sheets of paper. It involves", "o": ["cutting.", "folding.", "gluing.", "coloring."], "a": 1}, {"q": "What body part is involved in decapitating?", "o": ["the head", "the arms", "the hands", "the legs"], "a": 0}, {"q": "A masochistic person is one who enjoys", "o": ["books.", "sleep.", "exercise.", "pain."], "a": 3}, {"q": "If something is obsolescent, how likely are you to see it in use?", "o": ["very", "somewhat", "moderately", "hardly at all"], "a": 3}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 6 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 6 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L6 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L6";
+const LESSON_NUM = 6;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. After debating for an hour, Marla conceded John's point that education was a benefit.", "o": ["denied", "admitted", "insisted", "argued"], "a": 1}, {"q": "Find a SYNONYM for each bold word. Jim is dogmatic about the benefits of a low-protein diet.", "o": ["assertive", "timid", "unsure", "open-minded"], "a": 0}, {"q": "Find a SYNONYM for each bold word. The witness was asked to aver that she had seen a third person at the hold up.", "o": ["ask", "declare", "wonder", "mislead"], "a": 1}, {"q": "Find a SYNONYM for each bold word. The menu at the vegetarian restaurant embodies the chef's beliefs about good nutrition.", "o": ["incorporates", "represents", "visualizes", "splinters"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Callie refused to be a part of the propagation of rumors.", "o": ["absence", "shortage", "abundance", "spread"], "a": 3}, {"q": "Find an ANTONYM for each bold word. \"Stretch\" was an apropos nickname for the lanky runner.", "o": ["apt", "inappropriate", "suitable", "fitting"], "a": 1}, {"q": "Find an ANTONYM for each bold word. The demise of the newsreel coincided with the ascendancy of network television news.", "o": ["control", "power", "decline", "superiority"], "a": 2}, {"q": "Find an ANTONYM for each bold word. Mom imparted basic cooking abilities to all her children.", "o": ["disclosed", "revealed", "withheld", "gave"], "a": 2}, {"q": "Find an ANTONYM for each bold word. Concerned parents organized a book drive to address the deficiency of books in the library.", "o": ["lack", "excess", "shortage", "need"], "a": 1}, {"q": "Find an ANTONYM for each bold word. Students were asked to prepare rudimentary outlines of their projects the next day.", "o": ["complete", "elementary", "simple", "initial"], "a": 0}, {"q": "Which professional has the least need for oratory?", "o": ["politician", "actor", "programmer", "general"], "a": 2}, {"q": "Which of the following is furthest from the definition of assess?", "o": ["determine", "judge", "share", "estimate"], "a": 2}, {"q": "Which business does not rely upon making something propagate?", "o": ["music", "gardening", "farming", "breeding"], "a": 0}, {"q": "A person who is deficient in something has", "o": ["enough of it.", "not enough of it.", "too much of it.", "an excess of it."], "a": 1}, {"q": "To sojourn refers to", "o": ["staying somewhere.", "enjoying something.", "traveling.", "shopping."], "a": 0}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

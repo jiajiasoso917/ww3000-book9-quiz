@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 5 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 5 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L5 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L5";
+const LESSON_NUM = 5;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. It was a major undertaking to satisfy the cyclists' voracious appetites.", "o": ["constant", "anxious", "light", "ravenous"], "a": 3}, {"q": "Find a SYNONYM for each bold word. Speculating in international currency was Mitch's hobby.", "o": ["spending", "guessing", "investing", "profiting"], "a": 2}, {"q": "Find a SYNONYM for each bold word. There are many impediments to earning a college degree.", "o": ["obstacles", "bridges", "distractions", "dangers"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Joseph Stalin was a Soviet despot who was responsible for the deaths of millions.", "o": ["benefactor", "tyrant", "patron", "pushover"], "a": 1}, {"q": "Find a SYNONYM for each bold word. Ms. Perera can always be counted on to give sagacious advice.", "o": ["absurd", "reckless", "foolish", "wise"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Her indolence affected her ability to keep a job.", "o": ["dedication", "inefficiency", "idleness", "drowsiness"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Politics had been a source of strife at the dinner table on countless holidays.", "o": ["boredom", "struggle", "fighting", "harmony"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Rising property taxes threatened to impoverish the new homeowner.", "o": ["diminish", "worry", "enrich", "hinder"], "a": 2}, {"q": "Find an ANTONYM for each bold word. Andy made a point to enunciate his words.", "o": ["mumble", "pronounce", "sing", "project"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Most state holidays are secular.", "o": ["religious", "commonplace", "worldly", "mundane"], "a": 0}, {"q": "Crops in impoverished soil are most likely to", "o": ["grow.", "die.", "blossom.", "thrive."], "a": 1}, {"q": "To venerate something means to treat it with", "o": ["respect.", "contempt.", "fondness.", "sympathy."], "a": 0}, {"q": "A cynic is not", "o": ["suspicious.", "doubtful.", "skeptical.", "trusting."], "a": 3}, {"q": "Contemporaries are of the same", "o": ["country.", "ingredients.", "time.", "magnitude."], "a": 2}, {"q": "Someone who is callow is not likely to be", "o": ["skilled.", "young.", "new.", "inexperienced."], "a": 0}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

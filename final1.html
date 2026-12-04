@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Final Test 1 (Lessons 1&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Final Test 1 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F1 &nbsp;·&nbsp; Questions: 10 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+<h2>The Gabby Gorilla</h2>
+    <p>Koko the gorilla, a <b>scion</b> of the San Francisco Zoo&rsquo;s breeding program, was named Hanabi-Ko, Japanese for &ldquo;fireworks child,&rdquo; in honor of her birth on Independence Day in 1971. Life for Koko really became exciting a year later when she met Penny Patterson, a scientist who wanted to see if the great ape could communicate. Penny had learned of the work of other researchers who had taught sign language to chimpanzees, and she believed that gorillas had the same <b>potential</b>. Koko was an able student, with both the manual <b>dexterity</b> and intellectual <b>faculties</b> needed to express herself.</p>
+    <p>Koko&rsquo;s vocabulary has grown to more than 1,000 signs. She has used her hands to express everything from humor and emotion to insults and moral judgment. She even <b>articulates</b> her thoughts with some signs she invented herself. The language <b>prodigy</b> also understands some 2,000 spoken words. Although she is talented at communicating with her hands, Koko still uses her voice. Apparently purring and barking remain the best way to <b>enunciate</b> her pleasure and displeasure.</p>
+    <p>Her <b>maternal</b> side began to emerge when she told Penny she wanted a kitten. She chose a gray kitten and named him &ldquo;All Ball.&rdquo; She <b>nurtured</b> the kitten like a mother would a baby gorilla, carrying him on her back and playing with him. When she lost All Ball to a traffic accident, the sadness she <b>evinced</b> showed that gorillas experience the same basic feelings as humans. Her fans all over the world felt tremendous <b>empathy</b> for her grief.</p>
+    <p>Koko has expressed her desire to <b>propagate</b>, but she has not become a mother. To improve the chances of Koko having a baby, Penny set up a form of video dating. She showed Koko videos of different male gorillas and let Koko decide which one she liked most. She chose Ndume, and the two are good friends. Penny and the zoo hope that Koko and her companion will one day become parents. One big question the researchers would like answered is whether Koko would <b>impart</b> her ability to communicate to her child. They have seen her shaping her doll&rsquo;s hands into signs, and they think she would probably pass that skill along to her young.</p>
+    <p>Even if Koko never becomes the mother of a line of talking apes, she has improved the public image of her species enormously. Before Koko, gorillas were thought to be stupid, vicious brutes incapable of intelligent thought or tender emotion. Since she learned to express herself in a way humans can understand, she has set the record straight.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F1";
+const LESSON_NUM = 111;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Final Test 1";
+const QUESTIONS = [{"q": "In the first paragraph, <b>dexterity</b> refers to use of", "o": ["the head.", "the mouth.", "the legs.", "the hands."], "a": 3}, {"q": "What types of abilities are <b>faculties</b>?", "o": ["natural", "learned", "taught", "unusual"], "a": 0}, {"q": "As used in the second paragraph, a SYNONYM for <b>articulates</b> is", "o": ["says.", "expresses.", "writes.", "implies."], "a": 1}, {"q": "Like Koko, a <b>prodigy</b> is", "o": ["extraordinary.", "childish.", "common.", "young."], "a": 0}, {"q": "A SYNONYM for <b>maternal</b> is", "o": ["playful.", "motherly.", "caring.", "selfish."], "a": 1}, {"q": "As used in the third paragraph, <b>nurtured</b> means", "o": ["cared for.", "abandoned.", "watched.", "raised."], "a": 0}, {"q": "A SYNONYM for <b>empathy</b> is", "o": ["feeling.", "sorrow.", "understanding.", "frustration."], "a": 2}, {"q": "As used in the fourth paragraph, <b>propagate</b> means", "o": ["reproduce.", "adopt.", "grow.", "change."], "a": 0}, {"q": "An ANTONYM for <b>evinced</b> is", "o": ["displayed.", "showed.", "hid.", "expressed."], "a": 2}, {"q": "Which is NOT a SYNONYM for <b>impart</b>?", "o": ["give", "bestow", "remove", "convey"], "a": 2}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

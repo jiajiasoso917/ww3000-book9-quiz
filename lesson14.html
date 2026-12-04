@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 14 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 14 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L14 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L14";
+const LESSON_NUM = 14;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. The toddler's vocabulary grew faster than his ability to articulate the words he was learning.", "o": ["pronounce", "understand", "apply", "recognize"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Billy was determined to decimate the aphids before they ate his rose bushes.", "o": ["nourish", "kill", "repel", "embrace"], "a": 1}, {"q": "Find a SYNONYM for each bold word. Risk is an inherent part of investing.", "o": ["unfortunate", "undesirable", "avoidable", "built-in"], "a": 3}, {"q": "Find a SYNONYM for each bold word. The class was embarrassed when Ms. Wright caught them parodying her accent.", "o": ["imitating", "discussing", "filming", "noticing"], "a": 0}, {"q": "Find a SYNONYM for each bold word. It was hard for someone as gregarious as Laura to be alone for very long.", "o": ["popular", "bored", "sociable", "eager"], "a": 2}, {"q": "Find an ANTONYM for each bold word. Carla spent a month amassing thousands of signatures on the petition.", "o": ["gathering", "dispersing", "collecting", "accumulating"], "a": 1}, {"q": "Find an ANTONYM for each bold word. Roxana had never displayed such pug na city before in her life.", "o": ["passiveness", "aggression", "belligerence", "rudeness"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Jude bewailed his reprehensible involvement in the caper.", "o": ["regretful", "innocent", "accidental", "deliberate"], "a": 1}, {"q": "Find an ANTONYM for each bold word. Thanks to Luke's calling 911 immediately, the fire was still tractable when help arrived.", "o": ["burning", "destructive", "contained", "unmanageable"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Rather than giving a straightforward book report, Clyde chose to surprise his teacher with a zany skit depicting his favorite scene.", "o": ["clownish", "comical", "serious", "funny"], "a": 2}, {"q": "With which of the following are you least likely to garb yourself?", "o": ["bathrobe", "shampoo", "pajamas", "shower cap"], "a": 1}, {"q": "Another word for maternal is", "o": ["fatherly.", "brotherly.", "sisterly.", "motherly."], "a": 3}, {"q": "If good manners are the result of nurture, they come from one's", "o": ["inherited aptitudes.", "luck.", "dedicated studying.", "upbringing."], "a": 3}, {"q": "Which of the following is least obtrusive?", "o": ["a bull in a china shop", "a hose in a garden", "a dog in a courtroom", "a cat in a cradle"], "a": 1}, {"q": "What does one use to articulate something?", "o": ["pictures", "words", "gestures", "ideas"], "a": 1}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

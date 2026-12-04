@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 16 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 16 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L16 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L16";
+const LESSON_NUM = 16;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. Dennis boldly contravened the school's directive about leaving the grounds during the day.", "o": ["obeyed", "defied", "supported", "enforced"], "a": 1}, {"q": "Find a SYNONYM for each bold word. The default delivery method is surface mail; please check the \"airmail\" box if you wish for a faster delivery.", "o": ["automatic", "preferred", "cheapest", "popular"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Banners emblazoned with team colors were hung all around the stadium.", "o": ["written", "pictured", "decorated", "described"], "a": 2}, {"q": "Find a SYNONYM for each bold word. Steven was nervous about his performance because he was just a novice at lacrosse.", "o": ["substitute", "regular", "expert", "beginner"], "a": 3}, {"q": "Find a SYNONYM for each bold word. Despite her age, Aunt Myrtle was spry on the dance floor.", "o": ["stiff", "clumsy", "lively", "awkward"], "a": 2}, {"q": "Find an ANTONYM for each bold word. To his chagrin, Dante tripped while trying to sneak up on Beatrice.", "o": ["embarrassment", "delight", "annoyance", "unease"], "a": 1}, {"q": "Find an ANTONYM for each bold word. Marc's doldrums continued for weeks after moving to a new city.", "o": ["moodiness", "indifference", "contentment", "melancholy"], "a": 2}, {"q": "Find an ANTONYM for each bold word. A Pulitzer Prize is proof of a writer's eminence.", "o": ["power", "averageness", "prestige", "talent"], "a": 1}, {"q": "Find an ANTONYM for each bold word. Richard expended so much energy preparing for the game that he was too tired to enjoy it.", "o": ["stored", "wasted", "used", "spent"], "a": 0}, {"q": "Find an ANTONYM for each bold word. The coat was held together by a few tenuous threads.", "o": ["thin", "flimsy", "weak", "thick"], "a": 3}, {"q": "A belated action is performed", "o": ["early.", "on time.", "late.", "not at all."], "a": 2}, {"q": "How might someone default on a loan?", "o": ["by paying the loan on time", "by missing a loan payment", "by taking out a loan", "by paying off a loan completely"], "a": 1}, {"q": "When a password expires, it", "o": ["no longer works.", "becomes public.", "gets renewed.", "must be reset."], "a": 0}, {"q": "Which of the following is the most tenuous?", "o": ["helium", "iron", "cardboard", "cotton"], "a": 0}, {"q": "How well known is a truism likely to be?", "o": ["not at all", "a little bit", "somewhat", "very"], "a": 3}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

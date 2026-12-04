@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 19 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 19 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L19 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L19";
+const LESSON_NUM = 19;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. Fear of heights prevented Ryan from reaching the apex of the Eiffel Tower.", "o": ["center", "base", "top", "vicinity"], "a": 2}, {"q": "Find a SYNONYM for each bold word. During India's struggle for independence, Gandhi went on several hunger strikes and was ready to be martyred for the cause.", "o": ["publicized", "ridiculed", "killed", "jailed"], "a": 2}, {"q": "Find a SYNONYM for each bold word. A multitude assembled to catch a glimpse of the candidate on her stop in town.", "o": ["lot", "crowd", "trio", "demonstration"], "a": 1}, {"q": "Find a SYNONYM for each bold word. Placed in a glass of water, the scion from the philodendron should grow roots in a few weeks.", "o": ["cutting", "leaf", "bud", "bloom"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Suzanne was happy for the chance to vindicate her claim that she had discovered Mark Twain's diaries.", "o": ["promote", "publish", "prove", "withdraw"], "a": 2}, {"q": "Find an ANTONYM for each bold word. The 21st Amendment rescinded the 18th Amendment, thereby ending Prohibition.", "o": ["enforced", "ended", "cancelled", "annulled"], "a": 0}, {"q": "Find an ANTONYM for each bold word. The family revered their matriarch, and they came from the four corners of the globe to celebrate her 90th birthday with her.", "o": ["loved", "disrespected", "feared", "obeyed"], "a": 1}, {"q": "Find an ANTONYM for each bold word. The stranger was so suave that everybody was immediately put at ease.", "o": ["rude", "smooth", "polite", "pleasant"], "a": 0}, {"q": "Find an ANTONYM for each bold word. The artist's sketch was a travesty of what really happened at the rally.", "o": ["approximation", "imitation", "distortion", "facsimile"], "a": 3}, {"q": "Find an ANTONYM for each bold word. The sordid facts of the bribery scandal ruined the careers of all the people involved.", "o": ["dirty", "pleasant", "offensive", "disgusting"], "a": 1}, {"q": "Collusion between businesses to artificially drive up demand for a product may be all of the following except", "o": ["secret.", "deceitful.", "legal.", "criminal."], "a": 2}, {"q": "Indictments involve what kind of charges?", "o": ["civil", "criminal", "credit card", "electrical"], "a": 1}, {"q": "Which of the following does not have to do with incinerating?", "o": ["recycling", "burning", "fire", "ashes"], "a": 0}, {"q": "The brothers' exchanges could be so vitriolic that strangers might think they hated each other. What element characterizes the exchanges?", "o": ["jokes", "flattery", "bitterness", "compliments"], "a": 2}, {"q": "Which of the following is not judicial?", "o": ["a judge", "the courts", "the law", "a senator"], "a": 3}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

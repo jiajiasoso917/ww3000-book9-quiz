@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Midterm Test 2 (Lessons 11&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Midterm Test 2 (Lessons 11&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: M2 &nbsp;·&nbsp; Questions: 10 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+<h2>The Last of the Seven Wonders</h2>
+    <p>Of the Seven Wonders of the Ancient World, only Egypt&rsquo;s Great Pyramid at Giza still stands. It is the tomb of the pharaoh Khufu, and it was an <b>antiquity</b> even in <b>antiquity</b>. Its earliest history comes from a Greek traveler named Herodotus who visited Egypt nearly 2,500 years ago, when the pyramid was already 2,000 years old. With its <b>facets</b> covered in polished white limestone, it shone like a diamond rising from the desert. Light bounced off its surface like a mirror, and it could be seen from hundreds of miles away, even at night. Although the reflective surface was stolen ages ago, the monument is still an impressive sight.</p>
+    <p>The pyramid is made up of 2,300,000 blocks of stone. Each weighs about 2 1/2 tons. The sides are more than 750 feet long. All are within a few inches of the same length. The four sides face the four points of a compass&mdash;north, south, east, and west&mdash;perfectly. It is forty-five centuries old, and it remained the tallest structure on Earth for the first forty-three. Scholars have spent generations <b>speculating</b> about how the huge stone blocks of the pyramid were put into place so precisely with the <b>rudimentary</b> tools they had. Levers, ramps, sleds, and even space aliens have been considered as possible methods for moving the stone. The theory that the blocks were pushed or pulled up spiral ramps made slick with mud is accepted as the most <b>practicable</b> of the theories considered. Another puzzle to scientists is the question of how the pyramid was built so evenly, with evenly sloped and centered triangular sides. Some suggest that they measured the distance from a <b>plumb</b> line. Others believe the same ramp used to move the stones provided a level gauge of the pyramid&rsquo;s progress.</p>
+    <p>Despite the widely held belief that ancient enslaved people built the massive structure, experts believe that free Egyptians were more likely the workforce for the project. Every year when the river Nile flooded their farmland, farmers would come to Giza to work until the water receded. Some think they did it for the glory of Egypt and to <b>venerate</b> their king, but others think they may not have participated entirely of their own free will. They were most likely <b>remunerated</b> generously with food rather than with wages.</p>
+    <p>In ancient Egypt, all dead rulers were entombed with the <b>paraphernalia</b> of wealth, power, and comfort they might need in the next world. Many were buried with untold treasures, like the famous treasure of Tutankhamen, better known today as King Tut. The problem of how to protect the <b>consecrated</b> monuments from thieves is as old as the pyramids themselves. No matter how <b>ingenious</b> the pyramid designers were, they could not build a tomb that was truly <b>impervious</b> to robbers. Thieves in the 9th century decided to search for Khufu&rsquo;s fortune, and they found no trace of the pharaoh. Nobody knows what happened to Khufu&rsquo;s mummy and treasure. Some believe the treasure was stolen before that attempt. Some think the pyramid never held the riches at all. Still others think that the ancient wonder did its job perfectly, and continues to protect Khufu in his final place of <b>repose</b>.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "M2";
+const LESSON_NUM = 102;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Midterm Test 2";
+const QUESTIONS = [{"q": "In this passage, \"in <b>antiquity</b>\" means", "o": ["in Egypt.", "in the desert.", "in ancient times.", "in stories."], "a": 2}, {"q": "An ANTONYM for <b>rudimentary</b> is", "o": ["primitive.", "simple.", "expensive.", "advanced."], "a": 3}, {"q": "In the second paragraph, <b>practicable</b> means", "o": ["feasible.", "unlikely.", "complicated.", "popular."], "a": 0}, {"q": "A <b>plumb</b> line is", "o": ["level.", "crooked.", "dotted.", "vertical."], "a": 3}, {"q": "To <b>venerate</b> means", "o": ["to flatter.", "to show respect.", "to embarrass.", "to threaten."], "a": 1}, {"q": "A SYNONYM for <b>paraphernalia</b> is", "o": ["personal belongings.", "tributes.", "gifts.", "decoys."], "a": 0}, {"q": "In the fourth paragraph, <b>consecrated</b> means", "o": ["valuable.", "enormous.", "holy.", "tempting."], "a": 2}, {"q": "What is an <b>ingenious</b> designer like?", "o": ["determined", "happy", "lazy", "clever"], "a": 3}, {"q": "To <b>repose</b> means to", "o": ["rest.", "celebrate.", "withdraw.", "escape."], "a": 0}, {"q": "In this passage, <b>remunerated</b> means", "o": ["charged.", "paid.", "fed.", "honored."], "a": 1}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

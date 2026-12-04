@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 17 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 17 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L17 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L17";
+const LESSON_NUM = 17;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. Ms. Diaz's library was cited for constantly innovating.", "o": ["noted", "punished", "rebuked", "praised"], "a": 3}, {"q": "Find a SYNONYM for each bold word. While she did not claim to be innocent, the prisoner appealed to the governor for clemency.", "o": ["release", "mercy", "favors", "sentencing"], "a": 1}, {"q": "Find a SYNONYM for each bold word. From a shoebox of letters, photos, and keepsakes, I gleaned that my grandparents had once been young and crazy about each other.", "o": ["guessed", "understood", "gathered", "disagreed"], "a": 2}, {"q": "Find a SYNONYM for each bold word. Lawrence was thrilled when the judge quashed the injunction prohibiting him from selling the historic home.", "o": ["stopped", "upheld", "reduced", "strengthened"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Grandma's verve is apparent at her famous parties.", "o": ["dourness", "vivacity", "creepiness", "popularity"], "a": 1}, {"q": "Find an ANTONYM for each bold word. Smoking had blighted Leslie's beautiful smile.", "o": ["damaged", "benefited", "harmed", "ruined"], "a": 1}, {"q": "Find an ANTONYM for each bold word. The drama club produced a farce about electronic communication gone haywire", "o": ["play", "comedy", "musical", "drama"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Ms. McCall a remained the nominal editor-in-chief long after she stopped being involved in day-to-day operations at the magazine.", "o": ["actual", "dedicated", "devoted", "ceremonial"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Chuck was afraid he would be ostracized from the group once the truth about his past emerged.", "o": ["banned", "removed", "included", "suspended"], "a": 2}, {"q": "Find an ANTONYM for each bold word. We were the recipients of Alfredo's hospitality when we traveled to Guatemala.", "o": ["donors", "targets", "receivers", "guests"], "a": 0}, {"q": "When drivers are cited for traffic violations, where are they being summoned to appear?", "o": ["in a court of law", "in traffic school", "at the police station", "in a driver's education class"], "a": 0}, {"q": "The behavior of an eccentric is all of the following except", "o": ["peculiar.", "ordinary.", "odd.", "unusual."], "a": 1}, {"q": "When is a posthumous award given?", "o": ["after retirement", "before dinner", "after death", "before promotion"], "a": 2}, {"q": "Susan B. Anthony was a crusader for women's suffrage. What right did she want?", "o": ["to own property", "to bear arms", "to vote", "to assemble"], "a": 2}, {"q": "If you participate in a foray, where will you find yourself?", "o": ["in enemy territory", "at a lively party", "at a neighbor's home", "in a peaceful sanctuary"], "a": 0}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

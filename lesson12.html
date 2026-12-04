@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 12 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 12 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L12 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L12";
+const LESSON_NUM = 12;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. Marla found it hard to empathize with people whose experiences were so different from her own.", "o": ["console", "understand", "pity", "criticize"], "a": 1}, {"q": "Find a SYNONYM for each bold word. Since Molly was soaking wet when she arrived, Aidan inferred that it was raining outside.", "o": ["deduced", "doubted", "considered", "saw"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Diabetes often manifests itself as a persistent thirst.", "o": ["masks", "hides", "disguises", "reveals"], "a": 3}, {"q": "Find a SYNONYM for each bold word. George's skilled artist's eye could see the nuances that separated sage green from moss green.", "o": ["borders", "gradations", "similarities", "colors"], "a": 1}, {"q": "Find a SYNONYM for each bold word. Though she knew it would never be published, Cynthia spent years working on her treatise on junk food through the ages.", "o": ["composition", "collage", "play", "speech"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Cody kept a positive attitude even when faced with adversity.", "o": ["hardship", "misfortune", "advantage", "disability"], "a": 2}, {"q": "Find an ANTONYM for each bold word. Simon had a few cardinal rules for borrowing his books.", "o": ["important", "chief", "major", "minor"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Max's explanation for why the chair was on the roof was not credible.", "o": ["suspicious", "believable", "true", "reliable"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Although Sabra had never been to New York before, she had an intuitive feeling that this city would be a great fit for her.", "o": ["outrageous", "spontaneous", "fearful", "reasoned"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Josh found the competition so harrowing that even though he won, he vowed never to do it again.", "o": ["distressing", "painful", "enjoyable", "unusual"], "a": 2}, {"q": "Which of the following would not be one of a person's faculties?", "o": ["thinking", "juggling", "hearing", "seeing"], "a": 1}, {"q": "You might draw an inference based on what?", "o": ["evidence", "arguments", "luck", "disability"], "a": 0}, {"q": "\"Blue jeans never seem to go out of vogue\" means that they are always", "o": ["in fashion.", "in demand.", "classic.", "casual."], "a": 0}, {"q": "Which of these is most likely to be an impairment to a quick vacation abroad?", "o": ["fear of flying", "hotel reservations", "passport", "luggage"], "a": 0}, {"q": "Who is least likely to need solace?", "o": ["a grieving widow", "a robbery victim", "a jackpot winner", "the loser of a tennis match"], "a": 2}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

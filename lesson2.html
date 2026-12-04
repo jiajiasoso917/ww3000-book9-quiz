@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 9 - Lesson 2 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 9 &mdash; Lesson 2 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L2 &nbsp;·&nbsp; Questions: 15 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L2";
+const LESSON_NUM = 2;
+const QUESTIONS = [{"q": "Find a SYNONYM for each bold word. They knew they couldn't go without it, but the hikers felt their bottled water was an encumbrance as they headed into the canyon.", "o": ["tool", "assistant", "necessity", "burden"], "a": 3}, {"q": "Find a SYNONYM for each bold word. International aid provided sustenance for the families hit hardest by the drought.", "o": ["clothing", "transportation", "nourishment", "dessert"], "a": 2}, {"q": "Find a SYNONYM for each bold word. Wuthering Heights is about Heathcliff and Cathy's torrid love for each other.", "o": ["passionate", "forbidden", "secret", "happy"], "a": 0}, {"q": "Find a SYNONYM for each bold word. Michele took care to array the food on the plates.", "o": ["arrange", "toss", "scatter", "scramble"], "a": 0}, {"q": "Find a SYNONYM for each bold word. The ocean is fraught with dangerous creatures.", "o": ["scary", "free", "sparse", "full"], "a": 3}, {"q": "Find an ANTONYM for each bold word. T-shirts featuring the mascot were ubiquitous at home games.", "o": ["common", "everywhere", "rare", "annoying"], "a": 2}, {"q": "Find an ANTONYM for each bold word. From the dirty plate in the sink, Katie deduced that Jim had already eaten dinner.", "o": ["guessed", "knew", "reasoned", "figured"], "a": 0}, {"q": "Find an ANTONYM for each bold word. Clark was always the laggard on class field trips.", "o": ["demonstrator", "leader", "follower", "slowpoke"], "a": 1}, {"q": "Find an ANTONYM for each bold word. Bridget's array of snapshots was fun to browse.", "o": ["display", "design", "order", "mess"], "a": 3}, {"q": "Find an ANTONYM for each bold word. Inventors rely on their ingenuity.", "o": ["cleverness", "inventiveness", "training", "stupidity"], "a": 3}, {"q": "The zenith is the spot directly", "o": ["above the observer.", "below the observer.", "beside the observer.", "within the observer."], "a": 0}, {"q": "To say that something is inexplicable means explaining it is", "o": ["helpful.", "easy.", "wrong.", "difficult."], "a": 3}, {"q": "Which of the following is most likely to encumber a cross-country runner?", "o": ["wind", "mud", "grass", "shoes"], "a": 1}, {"q": "Something that is incontrovertible can not be", "o": ["questioned.", "proven.", "believed.", "repeated."], "a": 0}, {"q": "When people act with alacrity, they act", "o": ["slowly.", "reluctantly.", "quickly.", "incorrectly."], "a": 2}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>
