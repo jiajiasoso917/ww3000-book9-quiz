@@ -4,7 +4,7 @@
 const SUPABASE_URL = "https://eevflnkhcramoqaxvooo.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVldmZsbmtoY3JhbW9xYXh2b29vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMjA0NzEsImV4cCI6MjExMTg5NjQ3MX0.T5_9D7rtUAmsTPzGbrZ7VSXoavaPHI2YyvEx_VRhzQY";
 const BOOK_ID = "book9";
-const TEACHER_PASSWORD = "466593";
+const TEACHER_PASSWORD = "971013";
 
 
 
