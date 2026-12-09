@@ -32,7 +32,7 @@
 
 <div id="app" class="hidden">
   <h1>教师后台 · WW3000 Book 9 成绩</h1>
-  <p class="muted">成绩按提交时间倒序排列。改指定课请去 Supabase dashboard 的 Table Editor 里改 assignments 表。</p>
+  <p class="muted">成绩按提交时间倒序排列。在下面“新建布置”里指定各班要做的课。</p>
   <div class="filters">
     <label>册 <select id="fBook">
       <option value="">全部</option>
@@ -57,8 +57,15 @@
     <tbody id="rows"></tbody>
   </table>
 
-  <h2>当前指定课（只读）</h2>
-  <p class="muted">assignments 表：每个班当前指定做的课。改动请去 Supabase dashboard 的 Table Editor。</p>
+  <h2>新建布置</h2>
+  <p class="muted">给一个班指定一课，建好后会出现在下面的列表里。册固定为本册。</p>
+  <label>班级 <input id="nClass" placeholder="比如 L4、MS"></label>
+  <label>课 <select id="nLesson"></select></label>
+  <button onclick="createAssignment()">新建布置</button>
+  <p id="nMsg" class="muted"></p>
+
+  <h2>当前指定课</h2>
+  <p class="muted">assignments 表：每个班当前指定做的课。在上面“新建布置”里加一行。</p>
   <table>
     <thead><tr><th>班级</th><th>册</th><th>课</th></tr></thead>
     <tbody id="assignRows"></tbody>
@@ -72,6 +79,7 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const TEACHER_PASSWORD = "971013";
 const DEFAULT_BOOK = "book9";
 const LESSONS = ["L1","L2","L3","L4","L5","L6","L7","L8","L9","L10","L11","L12","L13","L14","L15","L16","L17","L18","L19","L20","midterm1","midterm2","final1","final2","final3","final4"];
+const FORM_LESSONS = ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10", "L11", "L12", "L13", "L14", "L15", "L16", "L17", "L18", "L19", "L20", "midterm1", "midterm2", "final1", "final2", "final3", "final4"];
 
 let allRows = [];
 
@@ -97,6 +105,10 @@ function showApp(){
   const ls = document.getElementById('fLesson');
   LESSONS.forEach(function(l){
     const o = document.createElement('option'); o.value = l; o.textContent = l; ls.appendChild(o);
+  });
+  const nl = document.getElementById('nLesson');
+  FORM_LESSONS.forEach(function(l){
+    const o = document.createElement('option'); o.value = l; o.textContent = l; nl.appendChild(o);
   });
   loadResults();
   loadAssignments();
@@ -158,6 +170,25 @@ function renderRows(){
     tb.appendChild(tr);
   });
 }
+async function createAssignment(){
+  const cls = document.getElementById('nClass').value.trim();
+  const lesson = document.getElementById('nLesson').value;
+  const msg = document.getElementById('nMsg');
+  if(!cls || !lesson){ msg.textContent = '班级和课都要填。'; return; }
+  msg.textContent = '正在新建……';
+  try{
+    const h = headers();
+    h['Content-Type'] = 'application/json';
+    h['Prefer'] = 'return=representation';
+    const res = await fetch(SUPABASE_URL + '/rest/v1/assignments', {method: 'POST', headers: h, body: JSON.stringify({class: cls, book: DEFAULT_BOOK, lesson: lesson})});
+    if(res.status === 409){ msg.textContent = '这个班这课已经布置过了。'; return; }
+    if(!res.ok) throw new Error('保存失败（' + res.status + '）');
+    msg.textContent = '已布置。';
+    document.getElementById('nClass').value = '';
+    loadAssignments();
+  }catch(e){ msg.textContent = '新建失败：' + e.message + '。请检查网络后重试。'; }
+}
+
 async function loadAssignments(){
   try{
     const res = await fetch(SUPABASE_URL + '/rest/v1/assignments?select=*&order=class.asc,book.asc,lesson.asc&limit=500', {headers: headers()});
@@ -166,7 +197,7 @@ async function loadAssignments(){
     const tb = document.getElementById('assignRows');
     tb.innerHTML = '';
     if(!rows.length){
-      tb.innerHTML = '<tr><td colspan="3" class="muted">还没有指定课。请去 Supabase dashboard 的 Table Editor 在 assignments 表里加一行（班级、册、课）。</td></tr>';
+      tb.innerHTML = '<tr><td colspan="3" class="muted">还没有指定课。在上面“新建布置”里加一行。</td></tr>';
       return;
     }
     rows.forEach(function(r){
